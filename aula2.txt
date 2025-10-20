@@ -1,0 +1,52 @@
+1)
+select 
+   sysdate + 15 as devolucao 
+from 
+  dual
+/------------------------------------------
+2)
+select 
+  trunc(sysdate - exepre_dtprevdev) as dias
+from 
+  tb_exemplaremprestimo
+/----------------------------------------------------------
+3)
+select
+  exepre_valormulta
+from
+  tb_exemplaremprestimo
+/-----------------------------------------------------------
+4)
+select
+  exepre_codemprestimo,
+  exepre_valormulta,
+  exepre_valormulta * 1.2 as com_acrescimo
+from
+  tb_exemplaremprestimo
+/------------------------------------------------------------
+5)
+select
+  exepre_codemprestimo,
+  exepre_valormulta,
+  exepre_valormulta * 1.1 as com_acrescimo,
+  exepre_valormulta * 0.8 as com_desconto
+from
+  tb_exemplaremprestimo
+/-------------------------------------------------------------
+6)
+select
+  'Para o cargo de ' || car_descricao || ' o salario é de R$ ' || car_salariobase as titulo
+from
+  tb_cargo
+/
+select
+  concat(concat(concat('para o cargo de ',car_descricao),' o salario é de R$ '),car_salariobase) as titulo
+from
+  tb_cargo
+/-------------------------------------------------------------------
+7)
+select
+  distinct
+  exepre_codexemplar
+from
+  tb_exemplaremprestimo

@@ -1,0 +1,2 @@
+ALTER TABLE Produto
+MODIFY estoque NUMBER(12, 0);

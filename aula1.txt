@@ -1,0 +1,41 @@
+-- criacao bd e user no sql plus
+
+-- passo 1
+conn system/utfpr;
+ 
+DROP USER lucca CASCADE;
+
+CREATE USER lucca IDENTIFIED BY utfpr;
+
+ALTER USER lucca DEFAULT TABLESPACE users
+              QUOTA UNLIMITED ON users;
+
+ALTER USER lucca TEMPORARY TABLESPACE temp;
+
+GRANT  create session
+     , create table
+     , create procedure 
+     , create sequence
+     , create trigger
+     , create view
+     , create synonym
+     , alter session
+TO lucca;
+
+conn lucca/utfpr;
+
+
+@ 'C:\TEMP\Script_Criação_Banco_Patrimônio.txt';
+
+
+@ 'C:\TEMP\Script_Inserção_Banco_Patrimônio.txt';
+
+
+-- utils aula 1
+
+select * from nome_tabela;
+desc nome_tabela;
+select nome_coluna from nome_tabela;
+select cli_nome as nome from tb_cliente;
+select fun_nome || '-' || fun_salario as resumo from tb_funcionarios;
+select q'[nom'e:]' || cli_nome as resum from tb_cliente

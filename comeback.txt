@@ -1,0 +1,155 @@
+1)
+select
+  lpad(car_codigo,6,'0') as codigo,
+  rpad(car_descricao,25,'.') as descricao,
+  to_char(car_salariobase,'l99,990.00') as salario
+from 
+  tb_cargo
+/---------------------------------------------------------------
+2)
+select
+  'o Cliente ' || cli_nome || ' Possui cpf:' || cli_cpf ||
+  ' e Rg:'|| cli_rg || ' e possui prazo de devolucao ' || cli_prazodevol ||
+  ' dias' as texto
+from 
+  tb_cliente
+
+usando concat
+select
+  concat(concat(concat(concat(concat(concat(concat('o cliente ',cli_nome),
+    ' Possui cpf:'),cli_cpf),' e rg:'),' e possui prazo devolucao:'),
+    cli_prazodevol),' dias') 
+    as texto
+from 
+  tb_cliente
+/-----------------------------------------------------------------
+3)
+select
+  cli_codigo,
+  cli_nome,
+  cli_cpf,
+  cli_rg
+from
+  tb_cliente
+where
+  cli_cpf is null
+  and
+  cli_rg is not null
+/----------------------------------------------------------------
+4)
+select
+  cli_codigo,
+  cli_nome,
+  instr(upper(cli_nome),'SOUZA') as posicao
+from
+  tb_cliente
+where
+  upper(cli_nome) like '%SOUZA%'
+/---------------------------------------------------------------
+5)
+select
+  end_descricao,
+  replace(upper(end_descricao),'AVENIDA','RUA') as endereco
+from
+  tb_endereco
+where
+  substr(replace(upper(end_descricao),'AVENIDA','RUA'),5,1) between 'C' and 'H'
+/----------------------------------------------------------------
+6)
+select
+  car_descricao,
+  car_salariobase,
+  mod(car_salariobase, 300) as aumento
+from 
+  tb_cargo
+/-------------------------------------------------------------------
+7)
+select
+  emp_codigo,
+  emp_data,
+  emp_data + 13 as devolucao
+from
+  tb_emprestimo
+/-----------------------------------------------------------------------
+8)
+select
+  emp_data,
+  trunc(sysdate - (emp_data + 7)) as dias,
+  trunc(sysdate - (emp_data + 7)) * 1.2 as multa
+from
+  tb_emprestimo
+where
+  emp_data >= (sysdate - 14)
+/----------------------------------------------------------------------
+9)
+select
+  trunc(months_between('11/06/2026',sysdate)) as meses
+from
+  dual
+/-----------------------------------------------------------
+10)
+select
+  next_day(sysdate,'sexta-feira') 
+from 
+  dual;
+/--------------------------------------------------------
+11)
+select
+  rpad(cli_nome,20,'.') as nome
+from
+  tb_cliente
+where
+  length(trim(cli_nome)) <= 20
+/-----------------------------------------------------------
+12)
+select
+  cli_cpf,
+  case
+    when cli_cpf is null then 'Nulo'
+    when cli_cpf is not null then cli_nome
+  end resultado
+from
+  tb_cliente
+  
+outra forma de fazer
+
+select
+  cli_cpf,
+  nvl2(cli_cpf,cli_nome,'Nulo') as resultado
+from
+  tb_cliente
+/----------------------------------------------------------
+13)
+select
+  car_descricao,
+  car_salariobase,
+  case 
+    when car_salariobase <= 700 then car_salariobase * 1.20
+    when car_salariobase <= 999 then car_salariobase * 1.19
+    else car_salariobase * 1.17
+  end novo_salario
+from
+  tb_cargo
+/----------------------------------------------------------
+14)
+select
+  cli_nome,
+  cli_rg,
+  substr(cli_rg,1,1)||'.'||substr(cli_rg,2,3)||'.'||substr(cli_rg,5,5) as rg,
+  concat(concat(concat(concat(substr(cli_rg,1,1),'.'),substr(cli_rg,2,3)),'.'),substr(cli_rg,5,5)) as rg1
+from
+  tb_cliente
+/------------------------------------------------------------------------------------
+15)
+select
+  car_descricao,
+  to_char(car_salariobase,'l99,990.00') as salario,
+  case
+    when car_salariobase < 700 then 'baixo'
+    when car_salariobase < 999 then 'medio'
+    else
+       'alto'
+  end tipo_salario
+from
+  tb_cargo
+/

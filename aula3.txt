@@ -1,0 +1,152 @@
+1)
+select
+  *
+from
+  tb_cargo
+where
+  car_salariobase between 700 and 800
+  and
+  car_descricao <> 'Assistente Bibliotecario'
+/-------------------------------------------------------------
+2)
+select
+  *
+from
+  tb_cargo
+where
+  car_salariobase * 1.2 > 900
+  and
+  car_salariobase < 900
+/-------------------------------------------------------------
+3)
+select
+  exepre_codexemplar
+from
+  tb_exemplaremprestimo
+where
+  exepre_dtprevdev between '02/03/2010' and '05/03/2010'
+/---------------------------------------------------------------------
+4)
+select
+  cli_nome,
+  cli_cpf,
+  cli_rg,
+  cli_fone,
+  cli_prazodevol
+from
+  tb_cliente
+where
+  cli_cpf is not null
+  and
+  cli_rg is not null
+  and
+  cli_fone is not null
+  and
+  cli_prazodevol >= 5
+/----------------------------------------------------------------
+5)
+select 
+  liv_titulo,
+  liv_ano
+from 
+  tb_livro 
+where 
+  liv_titulo like '%Banco%'
+  and
+  liv_ano = 2001
+/---------------------------------------------------------------
+6)
+select
+  *
+from
+  tb_emprestimo
+where
+  emp_codcliente = 10
+  and
+  emp_data between '01/01/2008' and '31/12/2008'
+/--------------------------------------------------------------
+7)
+select
+  *
+from
+  tb_exemplar
+where
+  exe_status = 'Locado'
+/------------------------------------------------------------
+8)
+select
+  cli_nome
+from
+  tb_cliente
+order by
+  cli_nome
+/-----------------------------------------------------------
+9)
+select
+  cli_codcidade,
+  cli_nome
+from
+  tb_cliente
+order by
+  cli_codcidade,
+  cli_nome
+/-------------------------------------------------------------
+10)
+select
+  cli_codbairro,
+  cli_codcidade,
+  cli_nome
+from
+  tb_cliente
+order by
+  cli_codbairro desc,
+  cli_codcidade,
+  cli_nome 
+
+/
+
+
+/-------------------------------------------------------------
+conn system/utfpr;
+ 
+DROP USER lucca CASCADE;
+
+CREATE USER lucca IDENTIFIED BY utfpr;
+
+ALTER USER lucca DEFAULT TABLESPACE users
+              QUOTA UNLIMITED ON users;
+
+ALTER USER lucca TEMPORARY TABLESPACE temp;
+
+GRANT  create session
+     , create table
+     , create procedure 
+     , create sequence
+     , create trigger
+     , create view
+     , create synonym
+     , alter session
+TO lucca;
+
+
+/-------------------------------------------------------------
+@ 'C:\TEMP\Script criacao banco de dados vendas.txt';
+
+/-------------------------------------------------------------
+Lista de exercicios 1.1
+
+select * from tb_endereco;
+
+select * from tb_bairro;
+
+select * from tb_cidade;
+
+select cli_codigo, cli_nome, cli_rg, cli_cpf from tb_cliente;
+
+select distinct pro_codigo, pro_descricao from tb_produto;
+
+select distinct ven_codcliente, ven_data from tb_venda;
+
+select 'Nome: ' || cli_nome || ' seu CPF: ' || cli_cpf ||  ' e seu RG: ' || cli_cpf as identidade from tb_cliente;
+
+select pro_descricao, pro_codigo, (pro_quantidade * pro_unidade) as totalvenda from tb_produto;
